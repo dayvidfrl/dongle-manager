@@ -1,0 +1,56 @@
+import { Button, ComboBox, ScrollView } from "std-widgets.slint";
+
+export component Manager inherits Window {
+    title: "Dongle Manager";
+    min-width: 560px;
+    min-height: 460px;
+    background: #f0f4f7;
+
+    in property <[string]> profiles;
+    in property <int> profile-index;
+    in property <bool> connected;
+    in property <string> activity;
+    callback choose(int);
+    callback toggle;
+    callback check-driver;
+
+    VerticalLayout {
+        padding: 24px;
+        spacing: 12px;
+        Text { text: "Dongle Manager"; color: #182b38; font-size: 28px; font-weight: 700; }
+        Text { text: "Mock USB device"; color: #3c5666; font-size: 15px; }
+        Text { text: "Device profile"; color: #182b38; font-weight: 600; }
+        ComboBox {
+            model: root.profiles;
+            current-index: root.profile-index;
+            enabled: !root.connected;
+            selected => { root.choose(self.current-index); }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            Button {
+                text: root.connected ? "Disconnect" : "Connect";
+                clicked => { root.toggle(); }
+            }
+            Button { text: "Check driver"; clicked => { root.check-driver(); } }
+        }
+        Text {
+            text: root.connected ? "Status: connected (simulated)" : "Status: disconnected";
+            color: #244557;
+        }
+        Text { text: "Activity log"; color: #182b38; font-weight: 600; }
+        ScrollView {
+            vertical-stretch: 1;
+            content-width: self.visible-width;
+            content-height: entries.preferred-height + 20px;
+            entries := Text {
+                x: 10px;
+                y: 10px;
+                width: parent.width - 20px;
+                text: root.activity;
+                wrap: word-wrap;
+                color: #244557;
+            }
+        }
+    }
+}

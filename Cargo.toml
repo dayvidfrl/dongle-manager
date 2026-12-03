@@ -1,0 +1,17 @@
+[package]
+name = "dongle-manager"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:slint"]
+
+[dependencies]
+slint = { version = "=1.18.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"], optional = true }
+
+[[bin]]
+name = "dongle-manager"
+path = "src/main.rs"
+required-features = ["desktop"]
